@@ -85,13 +85,33 @@ input:focus { outline: none; border-color: var(--primary); background: white; }
     .nav-btn { justify-content: center; width: auto; font-size: 24px; color: #64748B; }
     .nav-btn.active { color: var(--primary); background: transparent; }
     .viewport { padding: 20px 20px 100px 20px; }
-}/* Ajuste Global para iPhone (Safe Area) */
-footer, nav, .menu-bottom, .tab-bar {
+/* Ajuste para a barra de navegação no iPhone */
+nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 9999;
+    
+    /* O segredo para o iPhone: */
     padding-bottom: env(safe-area-inset-bottom) !important;
-    height: auto !important;
-    min-height: 70px !important;
+    height: calc(70px + env(safe-area-inset-bottom)) !important;
+    
+    background-color: #12122b; /* Cor de fundo da barra */
 }
 
-body {
-    padding-bottom: 80px; /* Garante que o conteúdo não fique sob os botões */
+/* Ajuste para os botões dentro do nav */
+nav .btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: none;
+    color: white;
+    cursor: pointer;
+}
 }
