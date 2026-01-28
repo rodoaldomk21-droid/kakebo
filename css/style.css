@@ -85,4 +85,13 @@ input:focus { outline: none; border-color: var(--primary); background: white; }
     .nav-btn { justify-content: center; width: auto; font-size: 24px; color: #64748B; }
     .nav-btn.active { color: var(--primary); background: transparent; }
     .viewport { padding: 20px 20px 100px 20px; }
+}/* Ajuste Global para iPhone (Safe Area) */
+footer, nav, .menu-bottom, .tab-bar {
+    padding-bottom: env(safe-area-inset-bottom) !important;
+    height: auto !important;
+    min-height: 70px !important;
+}
+
+body {
+    padding-bottom: 80px; /* Garante que o conteúdo não fique sob os botões */
 }
