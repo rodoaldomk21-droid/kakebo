@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kakebo Cycle Premium</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0F172A">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="app-shell">
+        
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"><i class="ph-fill ph-strategy"></i></div>
+                <div class="brand-text">KAKEBO<br><small>Cycle System</small></div>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-target="dashboard">
+                    <i class="ph-bold ph-squares-four"></i> <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-target="cycles">
+                    <i class="ph-bold ph-arrows-left-right"></i> <span>Ciclos</span>
+                </button>
+                <button class="nav-btn" data-target="debts">
+                    <i class="ph-bold ph-trend-up"></i> <span>Dívidas</span>
+                </button>
+            </nav>
+
+            <div class="cycle-status">
+                <small>CICLO ATUAL</small>
+                <span id="cycleLabel">Carregando...</span>
+            </div>
+        </aside>
+
+        <main class="viewport">
+            <div id="toast" class="toast">Notificação</div>
+
+            <section id="dashboard" class="view active">
+                <header>
+                    <h1>Visão Geral</h1>
+                    <p>Sua saúde financeira em tempo real.</p>
+                </header>
+                
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">DISPONÍVEL (CICLO)</span>
+                        <div id="kpiBalance" class="kpi-value info">R$ 0,00</div>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">GASTO REALIZADO</span>
+                        <div id="kpiSpent" class="kpi-value danger">R$ 0,00</div>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">DÍVIDAS ATIVAS</span>
+                        <div id="kpiDebt" class="kpi-value warning">R$ 0,00</div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="ph-bold ph-chart-pie"></i> Kakebo Insights</h3>
+                    <div id="kakeboChart" class="chart-container"></div>
+                    <div id="cycleAlert" class="alert-box"></div>
+                </div>
+            </section>
+
+            <section id="cycles" class="view">
+                <header>
+                    <h1>Lançamentos</h1>
+                    <p>Registre cada movimento conscientemente.</p>
+                </header>
+
+                <div class="content-card">
+                    <form id="formTransaction">
+                        <div class="form-row">
+                            <input type="text" id="txDesc" placeholder="Descrição (Ex: Supermercado)" required>
+                        </div>
+                        <div class="form-grid">
+                            <input type="number" step="0.01" id="txAmount" placeholder="Valor (R$)" required>
+                            <select id="txCategory">
+                                <option value="needs">Necessidades (Essencial)</option>
+                                <option value="wants">Desejos (Lazer/Supérfluo)</option>
+                                <option value="culture">Cultura (Livros/Educação)</option>
+                                <option value="unexpected">Imprevistos (Saúde/Reparos)</option>
+                                <option value="income">Receita (Entrada)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Registrar Movimento</button>
+                    </form>
+                </div>
+
+                <div id="transactionsList" class="list-container"></div>
+            </section>
+
+            <section id="debts" class="view">
+                <header>
+                    <h1>Gestão de Dívidas</h1>
+                    <p>Estratégia para liberdade financeira.</p>
+                </header>
+
+                <div class="content-card">
+                    <form id="formDebt">
+                        <div class="form-grid">
+                            <input type="text" id="debtDesc" placeholder="Credor (Ex: Banco X)" required>
+                            <input type="number" step="0.01" id="debtTotal" placeholder="Valor Total Devido" required>
+                        </div>
+                        <button type="submit" class="btn-primary warning">Adicionar Nova Dívida</button>
+                    </form>
+                </div>
+
+                <div id="debtsList" class="cards-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modalPay" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Registrar Pagamento</h3>
+            <p id="modalDebtName">Dívida</p>
+            <form id="formPayDebt">
+                <input type="hidden" id="modalDebtId">
+                <input type="number" step="0.01" id="payAmount" placeholder="Valor a abater" required>
+                <div class="modal-actions">
+                    <button type="button" class="btn-sec" onclick="App.UI.closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary success">Confirmar Pagamento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Inicialização do Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Service Worker Registrado'))
+                .catch(err => console.error('Erro SW:', err));
+        }
+    </script>
+</body>
+</html>
